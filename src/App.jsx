@@ -6,7 +6,7 @@ import StarBorder from './components/StarBorder.jsx';
 import LogoLoop from './components/LogoLoop.jsx';
 import CopyEmail from './components/CopyEmail.jsx';
 import {
-  EMAIL, GITHUB, LINKEDIN, NAME_LINES, TOOLS, STATS, EXPERIENCE, EDUCATION, LANGUAGES, CERTIFICATIONS, PROJECTS, CONTESTS, TRAVEL,
+  EMAIL, GITHUB, LINKEDIN, NAME_LINES, TOOLS, STATS, EXPERIENCE, EDUCATION, LANGUAGES, CERTIFICATIONS, PROJECTS, CONTESTS, CHANNELS, TRAVEL,
 } from './data.js';
 
 const External = ({ href, className = 'btn', children }) => (
@@ -23,6 +23,7 @@ function Header() {
           <a className="n" href="#education">Education</a>
           <a className="n" href="#work">Projects</a>
           <a className="n" href="#contests">Contests</a>
+          <a className="n" href="#channels">Writing</a>
           <StarBorder href="#contact">Contact</StarBorder>
         </nav>
       </div>
@@ -183,6 +184,23 @@ function Contests() {
   );
 }
 
+function Channels() {
+  return (
+    <Section id="channels" title="Writing and video" lede="Where I explain what I build and solve, and share life on the road.">
+      <div className="chs">
+        {CHANNELS.map((c) => (
+          <External key={c.url} className="ch" href={c.url}>
+            <span className="k">{c.platform} · {c.lang}</span>
+            <h3>{c.name}</h3>
+            <p>{c.desc}</p>
+            <span className="s">{c.cta} ↗</span>
+          </External>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 function OffDuty() {
   return (
     <Section id="offduty" title="Off duty" lede="Trains to somewhere new, two wheels, and too many open tabs of chords.">
@@ -230,6 +248,7 @@ export default function App() {
         <Education />
         <Projects />
         <Contests />
+        <Channels />
         <OffDuty />
         <Contact />
       </main>

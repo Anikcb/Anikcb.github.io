@@ -127,6 +127,34 @@ export const CONTESTS = [
   },
 ];
 
+// Channels: where I write and make videos.
+export const CHANNELS = [
+  {
+    platform: 'YouTube',
+    name: 'Brain Station',
+    lang: 'Programming',
+    desc: 'Codeforces contest problem walkthroughs and project builds. Starting up again, with new videos on the way.',
+    cta: 'Watch on YouTube',
+    url: 'https://www.youtube.com/@brain_station4048/videos',
+  },
+  {
+    platform: 'Medium',
+    name: 'Double Zero',
+    lang: 'Writing',
+    desc: 'Articles and notes on what I am building and learning.',
+    cta: 'Read on Medium',
+    url: 'https://medium.com/@double_zero',
+  },
+  {
+    platform: 'YouTube',
+    name: 'Oboruddho',
+    lang: 'Bangla vlogs',
+    desc: 'Vlogs in Bangla: travel, everyday life and the places I go.',
+    cta: 'Watch on YouTube',
+    url: 'https://www.youtube.com/@oboruddho00',
+  },
+];
+
 export const TRAVEL = [
   { src: 'img/trip1-web.jpg', alt: 'Riding a scooter along a palm-lined beach in Vietnam', caption: 'Vietnam coast, on two wheels' },
   { src: 'img/trip2.jpg', alt: 'By the Panorama View Point sign in Ghandruk, Nepal', caption: 'Ghandruk, Annapurna, Nepal' },
