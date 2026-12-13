@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Dither from './components/Dither.jsx';
 import TextPressure from './components/TextPressure.jsx';
 import CountUp from './components/CountUp.jsx';
@@ -6,7 +7,7 @@ import StarBorder from './components/StarBorder.jsx';
 import LogoLoop from './components/LogoLoop.jsx';
 import CopyEmail from './components/CopyEmail.jsx';
 import {
-  EMAIL, GITHUB, LINKEDIN, NAME_LINES, TOOLS, STATS, EXPERIENCE, EDUCATION, LANGUAGES, CERTIFICATIONS, PROJECTS, CONTESTS, CHANNELS, TRAVEL,
+  EMAIL, GITHUB, LINKEDIN, NAME_LINES, TOOLS, STATS, EXPERIENCE, LEADERSHIP, HOBBIES, EDUCATION, LANGUAGES, CERTIFICATIONS, PROJECTS, CONTESTS, CHANNELS, VLOG, TRAVEL,
 } from './data.js';
 
 const External = ({ href, className = 'btn', children }) => (
@@ -43,7 +44,7 @@ function Hero() {
             <p className="intro">
               M.Sc. Web and Data Science student with nearly three years of professional full-stack experience
               in C#/.NET and Angular, from REST APIs to distributed systems. I also build machine learning, computer vision and robotics
-              projects, and I'm an <b>ICPC Asia West Continent finalist</b>.
+              projects, and I'm an <b>ICPC Asia West Continent finalist</b> with 15+ onsite programming contests behind me.
             </p>
             <div className="btns">
               <StarBorder href="#work">See projects →</StarBorder>
@@ -111,6 +112,54 @@ function Experience() {
   );
 }
 
+function Leadership() {
+  return (
+    <Section id="leadership" title="Leadership and teaching" lede="Clubs I helped run, and the people I taught along the way.">
+      {LEADERSHIP.map((l) => (
+        <article className="xp" key={l.title + l.org}>
+          <span className="when">{l.when}</span>
+          <div>
+            <h3>{l.title}</h3>
+            <p className="org">{l.org}</p>
+          </div>
+          <ul>{l.points.map((p) => <li key={p}>{p}</li>)}</ul>
+        </article>
+      ))}
+    </Section>
+  );
+}
+
+// Certificates as a compact two-column grid; the first six show, the rest open on request.
+function Certificates() {
+  const [all, setAll] = useState(false);
+  const shown = all ? CERTIFICATIONS : CERTIFICATIONS.slice(0, 6);
+  const rest = CERTIFICATIONS.length - 6;
+  return (
+    <>
+      <ul className="certs">
+        {shown.map((c) => {
+          const body = (
+            <>
+              <span className="cn">{c.name}{c.url && <> <span className="arr" aria-hidden="true">↗</span></>}</span>
+              <span className="sub">{c.by} · {c.date}</span>
+            </>
+          );
+          return (
+            <li key={c.name}>
+              {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{body}</a> : <div>{body}</div>}
+            </li>
+          );
+        })}
+      </ul>
+      {rest > 0 && (
+        <button type="button" className="more" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? 'Show fewer' : `Show ${rest} more`}
+        </button>
+      )}
+    </>
+  );
+}
+
 function Education() {
   return (
     <Section id="education" title="Education" lede="Now studying web and data science in Germany.">
@@ -123,17 +172,21 @@ function Education() {
       <div className="extras">
         <div>
           <h4>Languages</h4>
-          {LANGUAGES.map((l) => (
-            <p key={l.name}><b>{l.name}</b> <span className="lvl">{l.level}</span><br /><span className="sub">{l.detail}</span></p>
-          ))}
+          <ul className="langs">
+            {LANGUAGES.map((l) => (
+              <li key={l.name}>
+                <span className="hi" lang={l.code}>{l.hello}</span>
+                <span className="ln"><b>{l.name}</b><span className="lvl">{l.level}</span></span>
+                <span className="meter" role="img" aria-label={`${l.level}`}>
+                  {[1, 2, 3].map((i) => <i key={i} className={i <= l.steps ? 'on' : ''} />)}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <h4>Certifications</h4>
-          <ul className="certs">
-            {CERTIFICATIONS.map((c) => (
-              <li key={c.name}><span>{c.name} <span className="sub">· {c.by}</span></span><span className="sub">{c.year}</span></li>
-            ))}
-          </ul>
+          <Certificates />
         </div>
       </div>
     </Section>
@@ -162,7 +215,7 @@ function Contests() {
     <Section
       id="contests"
       title="Contest record"
-      lede="With team CoU_Unpredictable_3207: two divisional titles in a row and a seat at the continent final."
+      lede="More than 15 onsite programming contests with team CoU_Unpredictable_3207: two divisional titles in a row and a seat at the continent final."
     >
       <div className="cr">
         {CONTESTS.map((c) => {
@@ -186,7 +239,7 @@ function Contests() {
 
 function Channels() {
   return (
-    <Section id="channels" title="Writing and video" lede="Where I explain what I build and solve, and share life on the road.">
+    <Section id="channels" title="Writing and video" lede="Where I explain what I build and the problems I solve.">
       <div className="chs">
         {CHANNELS.map((c) => (
           <External key={c.url} className="ch" href={c.url}>
@@ -203,7 +256,7 @@ function Channels() {
 
 function OffDuty() {
   return (
-    <Section id="offduty" title="Off duty" lede="Trains to somewhere new, two wheels, and too many open tabs of chords.">
+    <Section id="offduty" title="Off duty" lede="Guitar and ukulele, a song or two, a good book, a camera for quiet moments, and the road.">
       <div className="off">
         {TRAVEL.map((t) => (
           <figure className="ph" key={t.src}>
@@ -211,10 +264,12 @@ function OffDuty() {
             <figcaption>{t.caption}</figcaption>
           </figure>
         ))}
-        <div className="gt">
-          <p>Six strings and a long list of places to reach by train.</p>
-          <span>Guitar · Travel · Robotics</span>
-        </div>
+        <External className="gt" href={VLOG.url}>
+          <span className="k">YouTube · Bangla vlogs</span>
+          <p>I film everyday moments, travel and the places I go, and share them as vlogs on {VLOG.name}.</p>
+          <span className="s">Watch {VLOG.name} ↗</span>
+          <span>{HOBBIES.join(' · ')}</span>
+        </External>
       </div>
     </Section>
   );
@@ -245,6 +300,7 @@ export default function App() {
         <LogoLoop items={TOOLS} />
         <Stats />
         <Experience />
+        <Leadership />
         <Education />
         <Projects />
         <Contests />
